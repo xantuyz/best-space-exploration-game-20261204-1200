@@ -1,0 +1,32 @@
+/* DAWN TENDER — layout and typography. The canvas is a fixed 1280x480
+   logical field; it scales to the window while keeping its shape, so the
+   game and its screenshots always show the same frame. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05070f;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#game {
+  display: block;
+  width: min(100vw, calc(100vh * 1280 / 480));
+  height: auto;
+  max-height: 100vh;
+  touch-action: none;
+  background: #070b18;
+  cursor: crosshair;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
